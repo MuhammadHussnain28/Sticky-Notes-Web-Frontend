@@ -1,0 +1,168 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	min-height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	/* background: linear-gradient(to right, #040D12, #0E1E2E, #223446); */
+	/* background-image: url("./bg\ img1.png"); */
+	background-image: url("./stickyNotes.png");
+	background-size: cover;
+	background-repeat: no-repeat;
+	background-position: center;
+	background-attachment: fixed;
+
+}
+
+.loginContainer {
+	/* background: rgba(255, 255, 255, 0.15); */
+	/* background-color: white; */
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	width: 400px;
+	box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+	border-radius: 5px;
+	padding: 32px 24px;
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	font-family: "Lexend Deca", "Poppins";
+	/* box-shadow: 0 8px 20px rgba(74, 74, 74, 0.4); */
+	/* border: 2px solid white; */
+}
+
+
+
+.loginForm {
+	display: flex;
+	flex-direction: column;
+	/* justify-content: center; */
+	align-items: center;
+	gap: 15px;
+	margin-top: 10px;
+	/* border: 2px solid yellow; */
+	width: 100%;
+	font-family: "Lexend Deca", "Poppins";
+
+}
+
+.loginContainer h1 {
+	font-size: 45px;
+	font-weight: bold;
+	color: #060606;
+	/* color: rgb(158, 210, 247); */
+	/* font-family: "Lexend Deca", "Poppins"; */
+	font-family: "Righteous";
+    letter-spacing: 1px;
+   
+}
+
+.loginForm input {
+	width: 88%;
+	padding: 14px 16px;
+	border-radius: 5px;
+	background: #eaeff5;
+	transition: all 0.3s ease;
+	font-size: 16px;
+	font-family: "Lexend Deca", "Poppins";
+	color: black;
+	border: 1px solid #F0F1F1;
+}
+
+.loginForm input::placeholder{
+	/* color: white; */
+	/* color: #B4CDE6; */
+	/* color: #ADD8E6; */
+	/* color: lightblue; */
+    color: rgb(175, 197, 235);
+	font-weight: 600;
+	font-size: 20px;
+}
+
+
+.loginForm input:focus {
+	/* border: 1px solid #2C5363; */
+	border: 1px solid black;
+	background: #fff;
+	outline: none;
+	box-shadow: 0px 0px 8px rgba(181, 216, 203, 0.7);
+}
+
+.loginForm button {
+	width: 80%;
+	padding: 8px;
+	border-radius: 6px;
+	border: none;
+	background: linear-gradient(135deg, white, #B4CEE6);
+	font-size: 22px;
+	color: black;
+	cursor: pointer;
+	transition: transform 0.2s ease, box-shadow 0.3s ease;
+	/* font-family: "Lexend Deca", "Poppins"; */
+     font-family: "Righteous";
+    letter-spacing: 1px;
+	border: 1px solid #B4CEE6 ;
+}
+
+.loginForm button:hover {
+	transform: translateY(-3px);
+	box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+	color: #40454D;
+	background-color: black;
+}
+
+
+.loginForm p {
+	font-family: "Lexend Deca", "Poppins";
+	font-size: 15px;
+	/* color: #31353C; */
+	color: black;
+
+}
+
+.loginForm a {
+	color: #31353C;
+	font-weight: bold;
+	text-decoration: none;
+	transition: color 0.3s ease;
+	font-family: "Lexend Deca", "Poppins";
+}
+
+.loginForm a:hover {
+	color: black;
+}	
+
+
+.loader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    backdrop-filter: blur(3px);
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid white;
+    border-top: 5px solid lightblue;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}

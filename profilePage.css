@@ -1,0 +1,669 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* --- CSS VARIABLES & PALETTE --- */
+:root {
+    /* Your Custom Palette */
+    --cream: #fff740;
+    --mint: #d7aefb;
+    --coral: #fdcfe8;
+    --sky: #e6c9a8;
+    --teal: #a7ffeb;
+
+    /* Light Theme Defaults */
+    --bg-body: #f4f4f4;
+    --bg-nav: rgba(255, 255, 255, 0.9); /* Glass effect */
+    --text-color: #333;
+    --shadow: 0 4px 15px rgba(0,0,0,0.05);
+    --border-color: #eee;
+    --dropdown-bg: #ffffff;
+    --hover-bg: #f0f0f0;
+
+    --modal-bg: #ffffff;      /* Pure white for crisp light mode alert */
+    --danger-red: #ff4d4d;    /* A bright, alarming red */
+    --cancel-bg: #e5e5e5;     /* Neutral gray for cancel */
+    --cancel-text: #333333;
+}
+
+/* Dark Theme Overrides */
+body.dark-mode {
+    --bg-body: #121212; /* Cyberpunk Dark */
+    --bg-nav: rgba(30, 30, 30, 0.9);
+    --text-color: #e0e0e0;
+    --shadow: 0 4px 15px rgba(0,0,0,0.5);
+    --border-color: #333;
+    --dropdown-bg: #252525;
+    --hover-bg: #333;
+
+
+    --modal-bg: #1e1e1e;      /* A deep dark grey, slightly lighter than black background */
+    --danger-red: #ff6b6b;    /* Slightly softer red for dark mode readability */
+    --cancel-bg: #333333;     /* Dark gray for cancel in dark mode */
+    --cancel-text: #ffffff;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-color);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    height: 80px;
+    background: var(--bg-nav);
+    backdrop-filter: blur(10px); /* Glassmorphism Blur */
+    box-shadow: var(--shadow);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Left Side */
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-logo {
+    width: 50px; /* Adjusted size for better proportion */
+    height: 50px;
+    object-fit: contain;
+}
+
+.navbar h1 {
+    font-size: 27px;
+    font-weight: 500;
+    letter-spacing: 0.75px;
+    font-family: "Pacifico";
+    margin: 0;
+}
+
+/* Right Side */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* --- DARK MODE TOGGLE --- */
+.icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-color);
+    padding: 8px;
+    border-radius: 50%;
+    transition: transform 0.2s ease, background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-btn:hover {
+    background-color: var(--hover-bg);
+    transform: scale(1.1);
+}
+
+/* Logic to swap icons */
+.sun-icon { display: none; }
+body.dark-mode .sun-icon { display: block; color: var(--cream); }
+body.dark-mode .moon-icon { display: none; }
+
+/* --- PROFILE AVATAR --- */
+.profile-container {
+    position: relative;
+    /* border: 5px solid yellow; */
+}
+
+.avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid var(--mint); /* Using your Palette */
+    transition: all 0.2s ease;
+}
+
+.avatar:hover {
+    border-color: var(--teal);
+    box-shadow: 0 0 12px var(--teal);
+}
+
+/* --- DROPDOWN MENU --- */
+.dropdown-menu {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background-color: var(--dropdown-bg);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 10px 0;
+    display: none; /* Hidden by default */
+    flex-direction: column;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    animation: slideDown 0.2s ease;
+}
+
+.dropdown-menu.show {
+    display: flex;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.dropdown-header {
+    padding: 10px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name { font-weight: bold; font-size: 16px; }
+.user-email { font-size: 12px; opacity: 0.7; }
+
+hr {
+    width: 100%;
+    border: 0;
+    border-top: 1px solid var(--border-color);
+    margin: 5px 0;
+}
+
+.dropdown-item {
+    padding: 12px 20px;
+    text-decoration: none;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.dropdown-item:hover {
+    /* background-color: var(--mint);  */
+    background-color: var(--coral); /* Palette Hover */
+    color: #000; /* Ensure text is readable on Mint */
+}
+
+.logout-item:hover {
+    background-color: var(--coral); /* Warning color from palette */
+}
+
+@media screen and (max-width: 1440px){
+    .navbar h1 {
+        font-size: 30px;
+    }
+
+    .nav-right svg{
+        width: 26px;
+        height: 26px;
+    }
+
+    .profile-container svg{
+        width: 16px;
+        height: 16px;
+    }
+
+}
+
+@media screen and (max-width: 1024px){
+    .navbar h1 {
+        font-size: 28px;
+    }
+}
+
+
+@media screen and (max-width: 960px) {
+
+    .navbar {
+        width: 100% !important;
+        padding: 10px 18px;     
+        height: auto;       /* Remove fixed height so it can grow for the search bar */
+        min-height: auto;   
+        align-items: center;
+    }
+
+    /* 2. Left Side (Logo) - Order: 1 */
+    .nav-left {
+        order: 1;
+        flex: 1; /* Allows it to take space if needed */
+    }
+
+    /* 3. Right Side (Profile/Theme) - Order: 2 */
+    .nav-right {
+        order: 2;
+        gap: 10px; /* Reduce gap slightly between sun/moon and avatar */
+    }
+
+
+    .navbar h1 {
+        font-size: 26px;
+    }
+    
+    .nav-logo {
+        width: 45px;
+        height: 45px;
+    }
+}
+
+@media screen and (max-width: 375px) {
+
+    .navbar h1 {
+        font-size: 23px;
+    }
+    
+    .nav-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    .avatar{
+        width: 40px;
+        height: 40px;
+    }
+
+
+
+}
+
+@media screen and (max-width: 350px) {
+
+    .navbar {
+        padding: 10px 10px;     
+    }
+
+    .nav-left {
+        gap: 5px;
+    }
+
+    .nav-right {
+        gap: 5px;
+    }
+
+    .navbar h1 {
+        font-size: 22px;
+    }
+    
+    .nav-logo {
+        width: 35px;
+        height: 35px;
+    }
+
+    .avatar{
+        width: 38px;
+        height: 38px;
+    }
+
+}
+
+
+/* --- PROFILE PAGE MAIN LAYOUT --- */
+.profile-wrapper {
+    width: 100%;
+    min-height: calc(100vh - 80px); /* Full height minus Navbar */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+
+/* --- THE PROFILE CARD --- */
+.profile-card {
+    background-color: var(--dropdown-bg); /* Sticky Note Theme Color */
+    width: 100%;
+    max-width: 500px; /* Clean & Compact */
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15); /* Nice floating shadow */
+    border: 1px solid rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    position: relative;
+    font-family: "Lexend Deca" , "Poppins" , sans-serif !important;
+}
+
+/* Ensure text inside card is ALWAYS dark (Contrast Rule) */
+.profile-card h2, 
+.profile-card p, 
+.profile-card label, 
+.profile-card input {
+    color: #202124; 
+}
+
+.profile-card.dark-mode h2, 
+.profile-card.dark-mode p, 
+.profile-card.dark-mode label {
+    color: white; 
+}
+
+
+/* --- 1. HEADER SECTION --- */
+.profile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.image-container {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    margin-bottom: 15px;
+    /* border: 2px solid yellow; */
+}
+
+#profileImagePreview {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #fff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Hidden File Input Logic */
+#imageUploadInput { display: none; }
+
+.camera-btn {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    /* background-color: #202124;  */
+    background-color: black;
+    color: #fff !important;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: 2px solid #fff;
+    transition: transform 0.2s;
+    font-size: 14px;
+}
+
+.camera-btn:hover {
+    transform: scale(1.1);
+    background-color: #000;
+}
+
+.profile-title {
+    font-family: "Lexend Deca" , 'Poppins', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.profile-subtitle {
+    font-size: 14px;
+    color: #555;
+    margin: 5px 0 0 0;
+}
+
+/* --- 2. FORM SECTION --- */
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1; /* Takes full available width */
+}
+
+.small-group {
+    flex: 0.4; /* Age field is smaller */
+}
+
+.input-group label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-left: 5px;
+    color: #444;
+}
+
+.input-field {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 10px;
+    padding: 0 15px;
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+.input-field:focus-within {
+    border-color: #202124;
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.05);
+}
+
+.input-field i {
+    /* color: #888; */
+    color: rgb(57, 57, 57);
+    font-size: 14px;
+    margin-right: 15px;
+}
+
+.input-field input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    padding: 14px 0;
+    font-size: 15px;
+    font-family: 'Lexend Deca', sans-serif;
+    font-weight: 500;
+}
+
+/* Read Only Style */
+.read-only {
+    /* background-color: rgba(255, 255, 255, 0.5);  */
+    cursor: default;
+    opacity: 0.7;
+}
+
+.read-only input {
+    color: #666;
+    cursor: not-allowed;
+}
+
+/* --- 3. FOOTER SECTION --- */
+.profile-footer {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.update-btn {
+    width: 100%;
+    padding: 15px 10px;
+    /* background-color: #202124; */
+    background-color: black;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    font-family:  "Lexend Deca" , 'Poppins', sans-serif;
+}
+
+.update-btn.dark-mode {
+    background-color: white;
+    color: black;
+}
+
+.update-btn:hover {
+    background-color: white;
+    color: black;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.update-btn.dark-mode:hover {
+    background-color: black;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+
+
+/* --- RESPONSIVE MOBILE FIXES --- */
+@media screen and (max-width: 500px) {
+    .profile-card {
+        padding: 30px 20px; /* Less padding on small screens */
+    }
+
+    .form-row {
+        flex-direction: column; /* Stack Name and Age vertically */
+        gap: 15px;
+    }
+    
+    .small-group {
+        flex: 1; /* Age becomes full width */
+    }
+}
+
+
+
+/* --- LOGOUT MODAL OVERLAY --- */
+.logout-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px); /* Modern Glass Effect */
+    z-index: 3000; /* Highest Priority */
+    display: none; /* Hidden by default */
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.logout-modal-overlay.open {
+    display: flex;
+    opacity: 1;
+}
+
+/* --- THE CARD BOX --- */
+.logout-modal-box {
+    width: 90%;
+    max-width: 400px;
+    background-color: var(--modal-bg); /* Adapts to Theme */
+    border-radius: 20px;
+    padding: 35px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    transform: scale(0.9);
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.logout-modal-overlay.open .logout-modal-box {
+    transform: scale(1);
+}
+
+/* --- ICON & TYPOGRAPHY --- */
+.logout-icon-wrapper {
+    color: var(--danger-red); /* Uses your Red variable */
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.logout-icon-wrapper svg{
+    animation: breathe  2s infinite;
+}
+
+@keyframes breathe {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); } /* Grow slightly */
+  100% { transform: scale(1); }
+}
+
+.logout-title {
+    margin: 0 0 10px 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-color);
+    font-family: 'Poppins', sans-serif;
+}
+
+.logout-subtext {
+    margin: 0 0 30px 0;
+    font-size: 15px;
+    color: #888;
+    line-height: 1.5;
+    font-family: 'Lexend Deca', sans-serif;
+}
+
+/* --- BUTTONS --- */
+.logout-footer {
+    display: flex;
+    gap: 15px;
+}
+
+.logout-footer button {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Lexend Deca', sans-serif;
+    transition: filter 0.2s, transform 0.2s;
+}
+
+/* Cancel Button */
+.btn-cancel {
+    background-color: var(--cancel-bg);
+    color: var(--cancel-text);
+}
+.btn-cancel:hover { filter: brightness(0.95); }
+
+/* Logout Button */
+.btn-confirm-logout {
+    background-color: var(--danger-red);
+    color: white;
+}
+.btn-confirm-logout:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 77, 77, 0.3);
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="guestGuard.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&family=Roboto&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+    <title>LogIn</title>
+</head>
+
+<body>
+
+    <div class="loginContainer">
+
+        <h1>LOGIN</h1>
+
+        <div class="loginForm">
+
+
+            <input id="email" type="text" placeholder="example@gmail.com" />
+            <div style="position:relative; width:88%;">
+                <input id="password" type="password" placeholder="**************" style="width: 100% !important;"/>
+                <i class="fa-solid fa-eye" onclick="togglePass('password', this)"
+                    style="position:absolute; right:15px; top:50%; transform:translateY(-50%); cursor:pointer; color: #31353C; font-size: 17px;"></i>
+            </div>
+
+            
+            <p class="fogetPasswordLink"><a href="./forgetpass.html">Forget Password</a></p>
+            <button id="loginBtn" onclick="loginHandler()">Login</button>
+            <p>Create An Account? <a href="./signup.html">Signup</a></p>
+
+            <div id="loader" class="loader-overlay" style="display:none;">
+                <div class="spinner"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="index.js" type="module"></script>
+    <script>
+         function togglePass(id, icon) {
+            const input = document.getElementById(id);
+            if (input.type === "password") {
+                input.type = "text";
+                icon.classList.remove("fa-eye");
+                icon.classList.add("fa-eye-slash");
+            } else {
+                input.type = "password";
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye");
+            }
+        }
+    </script>
+</body>
+
+</html>
+
+
+
+

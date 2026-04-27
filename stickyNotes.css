@@ -1,0 +1,1232 @@
+* {
+	margin : 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* --- CSS VARIABLES & PALETTE --- */
+:root {
+    /* Your Custom Palette */
+    --cream: #fff740;
+    --mint: #d7aefb;
+    --coral: #fdcfe8;
+    --sky: #e6c9a8;
+    --teal: #a7ffeb;
+
+    /* Light Theme Defaults */
+    --bg-body: #f4f4f4;
+    --bg-nav: rgba(255, 255, 255, 0.9); /* Glass effect */
+    --text-color: #333;
+    --shadow: 0 4px 15px rgba(0,0,0,0.05);
+    --border-color: #eee;
+    --dropdown-bg: #ffffff;
+    --hover-bg: #f0f0f0;
+
+    --modal-bg: #ffffff;      /* Pure white for crisp light mode alert */
+    --danger-red: #ff4d4d;    /* A bright, alarming red */
+    --cancel-bg: #e5e5e5;     /* Neutral gray for cancel */
+    --cancel-text: #333333;
+}
+
+/* Dark Theme Overrides */
+body.dark-mode {
+    --bg-body: #121212; /* Cyberpunk Dark */
+    --bg-nav: rgba(30, 30, 30, 0.9);
+    --text-color: #e0e0e0;
+    --shadow: 0 4px 15px rgba(0,0,0,0.5);
+    --border-color: #333;
+    --dropdown-bg: #252525;
+    --hover-bg: #333;
+
+
+    --modal-bg: #1e1e1e;      /* A deep dark grey, slightly lighter than black background */
+    --danger-red: #ff6b6b;    /* Slightly softer red for dark mode readability */
+    --cancel-bg: #333333;     /* Dark gray for cancel in dark mode */
+    --cancel-text: #ffffff;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-color);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* --- NAVBAR LAYOUT --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    height: 80px;
+    background: var(--bg-nav);
+    backdrop-filter: blur(10px); /* Glassmorphism Blur */
+    box-shadow: var(--shadow);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Left Side */
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-logo {
+    width: 50px; /* Adjusted size for better proportion */
+    height: 50px;
+    object-fit: contain;
+}
+
+.navbar h1 {
+    font-size: 27px;
+    font-weight: 500;
+    letter-spacing: 0.75px;
+    font-family: "Pacifico";
+    margin: 0;
+}
+
+/* Right Side */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* --- DARK MODE TOGGLE --- */
+.icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-color);
+    padding: 8px;
+    border-radius: 50%;
+    transition: transform 0.2s ease, background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-btn:hover {
+    background-color: var(--hover-bg);
+    transform: scale(1.1);
+}
+
+/* Logic to swap icons */
+.sun-icon { display: none; }
+body.dark-mode .sun-icon { display: block; color: var(--cream); }
+body.dark-mode .moon-icon { display: none; }
+
+/* --- PROFILE AVATAR --- */
+.profile-container {
+    position: relative;
+    /* border: 5px solid yellow; */
+}
+
+.avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid var(--mint); /* Using your Palette */
+    transition: all 0.2s ease;
+}
+
+.avatar:hover {
+    border-color: var(--teal);
+    box-shadow: 0 0 12px var(--teal);
+}
+
+/* --- DROPDOWN MENU --- */
+.dropdown-menu {
+    /* border: 2px solid yellow !important; */
+    position: absolute;
+    top: 60px;
+    right: 0;
+    /* width: 200px; */
+    background-color: var(--dropdown-bg);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 10px 0;
+    display: none; /* Hidden by default */
+    flex-direction: column;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    animation: slideDown 0.2s ease;
+}
+
+.dropdown-menu.show {
+    display: flex;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.dropdown-header {
+    padding: 10px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name { font-weight: bold; font-size: 16px; }
+.user-email { font-size: 12px; opacity: 0.7; }
+
+hr {
+    width: 100%;
+    border: 0;
+    border-top: 1px solid var(--border-color);
+    margin: 5px 0;
+}
+
+.dropdown-item {
+    padding: 12px 20px;
+    text-decoration: none;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.dropdown-item:hover {
+    /* background-color: var(--mint);  */
+    background-color: var(--coral); /* Palette Hover */
+    color: #000; /* Ensure text is readable on Mint */
+}
+
+.logout-item:hover {
+    background-color: var(--coral); /* Warning color from palette */
+}
+
+
+/* ----------------------------------- */
+
+/* --- EXISTING CSS VARIABLES (Keep these same) --- */
+:root {
+    --cream: #fff740;
+    --mint: #d7aefb;
+    --coral: #fdcfe8;
+    --sky: #e6c9a8;
+    --teal: #a7ffeb;
+    
+    /* Search Bar Specific Colors */
+    --search-bg: #f0f0f0;
+    --search-text: #333;
+}
+
+body.dark-mode {
+    --search-bg: #2a2a2a;
+    --search-text: #e0e0e0;
+}
+
+/* --- UPDATED NAVBAR LAYOUT --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 25px; /* Reduced padding slightly for mobile fit */
+    min-height: 60px; /* Changed height to min-height for wrapping */
+    background: var(--bg-nav);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    flex-wrap: wrap; /* CRITICAL: Allows items to move to next line on mobile */
+    gap: 5px;
+}
+
+/* 1. Left and Right Sections (Keep them separate) */
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex: 0 0 auto; /* Don't shrink */
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex: 0 0 auto; /* Don't shrink */
+}
+
+/* 2. Center Section (Search Bar) */
+.nav-center {
+    /* flex: 1 1 auto;     */
+    display: flex;
+    justify-content: center;
+    margin: 0 20px;
+    /* max-width: 600px;  */
+    /* border: 1px solid yellow; */
+    width: 400px;
+}
+
+/* 3. Search Box Styling */
+.search-container {
+    position: relative;
+    width: 100%;
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    transition: color 0.3s;
+}
+
+#searchBar {
+    width: 100%;
+    padding: 12px 20px 12px 45px; /* Padding-left is 45px to make room for icon */
+    border-radius: 50px; /* Pill shape */
+    border: 2px solid transparent;
+    background-color: var(--search-bg);
+    color: var(--search-text);
+    font-size: 17px;
+    font-family: "Lexend Deca";
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* Focus Effect: Using your Palette */
+#searchBar:focus {
+    background-color: var(--bg-body); /* Slightly lighter/darker on focus */
+    border-color: var(--mint); /* Using the Mint color! */
+    box-shadow: 0 0 10px rgba(215, 174, 251, 0.3); /* Mint glow */
+}
+
+#searchBar:focus + .search-icon {
+    color: var(--mint);
+}
+
+
+
+
+/* =========================================
+   RESPONSIVE DESIGN (Mobile & Tablets)
+   ========================================= */
+
+@media screen and (max-width: 960px) {
+
+    /* 1. Navbar Container Adjustments */
+    .navbar {
+        width: 100% !important;
+        padding: 10px 18px;     
+        height: auto;       /* Remove fixed height so it can grow for the search bar */
+        min-height: auto;   
+        align-items: center;
+    }
+
+    /* 2. Left Side (Logo) - Order: 1 */
+    .nav-left {
+        order: 1;
+        flex: 1; /* Allows it to take space if needed */
+    }
+
+    /* 3. Right Side (Profile/Theme) - Order: 2 */
+    .nav-right {
+        order: 2;
+        gap: 10px; /* Reduce gap slightly between sun/moon and avatar */
+    }
+
+    /* 4. Center (Search Bar) - Order: 3 (The New Line) */
+    .nav-center {
+        order: 3;
+        width: 100%;       
+        margin-top: 15px;  
+    }
+    
+    .search-container {
+        position: relative;
+        width: 100%;
+        display: flex; 
+        justify-content: center;
+        align-items: center;
+        /* border: 1px solid white; */
+        }
+    
+    .search-icon {
+        position: absolute;
+        left: 13px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #888;
+        transition: color 0.3s;
+    }
+
+    /* 5. Mobile Search Bar Styling */
+    #searchBar {
+        width: 100% !important;       /* Ensure input fills the container */
+        font-size: 16px;   /* Prevent zooming on iPhone when typing */
+    }
+
+    /* Optional: Adjust Logo text size for very small phones */
+    .navbar h1 {
+        font-size: 24px;
+    }
+    
+    .nav-logo {
+        width: 45px;
+        height: 45px;
+    }
+}
+
+@media screen and (max-width: 375px) {
+    #searchBar {
+        width: 100% !important;       /* Ensure input fills the container */
+        font-size: 16px;   /* Prevent zooming on iPhone when typing */
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    /* Optional: Adjust Logo text size for very small phones */
+    .navbar h1 {
+        font-size: 22px;
+    }
+    
+    .nav-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    .avatar{
+        width: 40px;
+        height: 40px;
+    }
+
+
+
+}
+
+@media screen and (max-width: 350px) {
+
+    .navbar {
+        padding: 10px 10px;     
+    }
+
+    #searchBar {
+        width: 100% !important;       /* Ensure input fills the container */
+        font-size: 16px;   /* Prevent zooming on iPhone when typing */
+        padding-top: 7px;
+        padding-bottom: 7px;
+    }
+
+    .nav-left {
+        gap: 5px;
+    }
+
+    .nav-right {
+        gap: 5px;
+    }
+
+    /* Optional: Adjust Logo text size for very small phones */
+    .navbar h1 {
+        font-size: 21px;
+    }
+    
+    .nav-logo {
+        width: 35px;
+        height: 35px;
+    }
+
+    .avatar{
+        width: 40px;
+        height: 40px;
+    }
+
+}
+
+
+
+
+
+
+
+/* --- MAIN CONTAINER --- */
+.main-container {
+    padding: 30px 20px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+/* --- NOTE INPUT CARD (The Google Keep Style) --- */
+.note-input-container {
+    background-color: var(--bg-nav); /* Matches navbar glass effect */
+    width: 600px; /* Standard Desktop Width */
+    border-radius: 8px; /* Card shape (Not Pill) */
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    /* border: 1px solid white; */
+    padding: 12px 16px;
+    transition: all 0.3s ease;
+    position: relative;
+    backdrop-filter: blur(10px);
+}
+
+/* Hover effect to encourage interaction */
+.note-input-container:hover {
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+/* 1. TITLE INPUT (Hidden by default) */
+.note-title-input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--text-color);
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    outline: none;
+    font-family: 'Lexend Deca', sans-serif;
+    
+    /* Animation Logic */
+    display: none; 
+}
+
+/* 2. TEXTAREA (Auto-Growing) */
+.note-content-input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 16px;
+    color: var(--text-color);
+    font-family: 'Lexend Deca', sans-serif; /* Readable font for notes */
+    resize: none;
+    outline: none;
+    overflow: hidden; /* Hide scrollbar */
+    min-height: 24px;
+    line-height: 1.5;
+}
+
+/* 3. FOOTER (Hidden by default) */
+.note-footer {
+    display: none; /* JS will toggle this */
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-color); /* Subtle separator */
+}
+
+/* --- BUTTONS & TOOLS --- */
+.add-note-btn {
+    background-color: var(--text-color); /* Black in Light, White in Dark */
+    color: var(--bg-body); /* Inverted text color */
+    border: none;
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    font-family: "Lexend Deca";
+}
+
+.add-note-btn:hover {
+    transform: scale(1.05);
+}
+
+.close-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    font-size: 14px;
+    cursor: pointer;
+    opacity: 0.7;
+    margin-left: 10px;
+    font-family: "Lexend Deca";
+
+}
+
+.close-btn:hover { opacity: 1; }
+
+/* --- COLOR PICKER STYLING --- */
+.color-wrapper {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    overflow: hidden;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    /* border: 1px solid white; */
+    cursor: pointer;
+}
+
+/* Hide the ugly default input but keep functionality */
+#colorPicker {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    cursor: pointer;
+    opacity: 0; /* Invisible but clickable */
+}
+
+.color-btn {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none; /* Let clicks pass to input */
+    color: var(--text-color);
+}
+
+/* --- RESPONSIVE FOR INPUT --- */
+@media screen and (max-width: 768px) {
+    .note-input-container {
+        width: 100%; /* Full width on mobile */
+    }
+    
+    .main-container {
+        padding: 20px 15px;
+    }
+}
+
+
+/* --- NOTE CARD CONTAINER --- */
+
+.notesPappa {
+    width: 100%;
+    margin: 0 auto;
+    padding: 25px;
+    /* border: 2px solid yellow; */
+    
+    /* ADD COLUMNS (Masonry Layout) */
+    column-count: 4; 
+    column-gap: 20px; 
+    column-rule: 2px solid #ccc;
+}
+
+.note-card {
+    width: 100%; /* Fill the column width */
+    min-height: 100px; /* Let height be dynamic */
+    margin-bottom: 20px; /* Space between notes vertically */
+    display: inline-block; /* Essential for column layout to prevent cutting */
+
+
+    /* Keep your existing style below... */
+    background-color: var(--cream);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 2px 4px 10px rgba(0,0,0,0.3);
+    position: relative;
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Responsive Columns */
+@media (max-width: 1200px) { .notesPappa { column-count: 3; } }
+@media (max-width: 900px) { .notesPappa { column-count: 2; } }
+@media (max-width: 600px) { .notesPappa { column-count: 1; } }
+
+
+
+
+.note-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 4px 8px 15px rgba(0,0,0,0.15);
+}
+
+/* --- 1. TITLE & CONTENT --- */
+.note-body {
+    flex-grow: 1; 
+}
+
+.note-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #222; 
+    font-family: 'Poppins', sans-serif;
+    word-break: break-all !important;
+    overflow-wrap: anywhere !important;   
+    /* white-space: normal !important; */
+}
+
+.note-text {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #444; /* Dark Gray for content */
+    font-family: 'Lexend Deca', sans-serif;
+    /* word-wrap: break-word; */
+    word-break: break-all !important;
+    overflow-wrap: anywhere !important;   
+    /* white-space: normal !important; */
+
+}
+
+/* --- 2. ACTION BUTTONS (Toolbar) --- */
+.note-actions {
+    display: flex;
+    justify-content: flex-end; /* Align buttons to right */
+    gap: 10px;
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(0,0,0,0.1); /* Divider line */
+    opacity: 1 ; /* Hidden by default */
+    transition: opacity 0.2s;
+}
+
+/* Show buttons ONLY when hovering over the card */
+.note-card:hover .note-actions {
+    opacity: 1;
+}
+
+.note-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 50%;
+    color: #555;
+    transition: background 0.2s, color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.note-btn:hover {
+    background-color: rgba(0,0,0,0.1);
+    color: #000;
+}
+
+
+/* When the button has the class 'active', fill the icon */
+.note-btn.active {
+    background-color: rgba(0,0,0,0.2); /* Keep the circle bg */
+    color: #202124; /* Make icon dark */
+}
+
+/* Optional: Fill the SVG icon itself */
+.note-btn.active svg {
+    fill: currentColor; /* This makes the transparent icon turn solid */
+    width: 20px;
+    height: 20px;
+}
+
+
+
+/* Special styling for Delete Button */
+.delete-btn:hover {
+    color: #ff4d4d; /* Red on hover */
+    background-color: rgba(255, 77, 77, 0.1);
+}
+
+/* --- 3. FOOTER (Date) --- */
+.stickyNote-footer {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #666;
+    font-style: italic;
+    text-align: right;
+    letter-spacing: 0.1px;
+    /* text-align: left; */
+    /* border: 1px solid black; */
+}
+
+
+/* .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); 
+    display: none; 
+    justify-content: center; 
+    align-items: center;     
+    z-index: 2000;
+    backdrop-filter: blur(5px); 
+} */
+
+/* .modal-content {
+    width: 500px;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: popIn 0.3s ease; 
+} */
+
+/* Simple Pop-in Animation */
+/* @keyframes popIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+} */
+
+
+
+
+/* --- 1. THE OVERLAY (Background Dimmer) --- */
+.edit-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Dark background even in Light Mode */
+    backdrop-filter: blur(4px); /* Modern blur effect */
+    z-index: 2000; /* Highest priority */
+    display: none; /* Hidden by default */
+    justify-content: center;
+    align-items: center;
+    opacity: 0; /* For animation */
+    transition: opacity 0.3s ease;
+    border: 3px solid black;
+}
+
+/* Class to show the modal (JS will toggle this) */
+.edit-modal-overlay.open {
+    display: flex;
+    opacity: 1;
+}
+
+/* --- 2. THE MODAL BOX --- */
+.edit-modal-box {
+    width: 500px;
+    background-color: var(--cream); /* Default color, JS will change this */
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    position: relative; /* Needed for absolute positioning of X icon */
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);     /* Bouncy pop-up */
+}
+
+.edit-modal-overlay.open .edit-modal-box {
+    transform: scale(1);
+}
+
+/* --- 3. TOP RIGHT CLOSE BUTTON --- */
+.edit-close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #444;
+    transition: transform 0.2s, color 0.2s;
+    padding: 5px;
+    border-radius: 50%;
+}
+
+.edit-close-btn:hover {
+    background-color: rgba(0,0,0,0.1);
+    color: #000;
+    transform: rotate(90deg); /* Nice spin effect */
+}
+
+/* --- 4. INPUTS (Title & Content) --- */
+.edit-body {
+    margin-top: 15px; /* Make space for the X icon */
+    margin-bottom: 20px;
+}
+
+.edit-input-title {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 20px; /* Bigger title */
+    font-weight: bold;
+    color: #202124; /* Always dark text */
+    outline: none;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    font-family: 'Poppins', sans-serif;
+}
+
+.edit-input-content {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 16px;
+    color: #333; /* Always dark text */
+    font-family: 'Lexend Deca', sans-serif;
+    outline: none;
+    resize: none;
+    line-height: 1.5;
+}
+
+/* --- 5. FOOTER (Flexbox for separation) --- */
+.edit-footer {
+    display: flex;
+    justify-content: space-between; /* Pushes items to Left and Right edges */
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid rgba(0,0,0,0.1);
+}
+
+/* Bottom Left: Color Picker Hack */
+.edit-color-wrapper {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.2);
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+
+.edit-color-wrapper:hover {
+    transform: scale(1.1);
+}
+
+/* The Invisible Input */
+#editColorInput {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    cursor: pointer;
+    opacity: 0;
+}
+
+/* The Visible Icon */
+.edit-palette-icon {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #444;
+    pointer-events: none;
+}
+
+/* Bottom Right: Update Button */
+.edit-update-btn {
+    background-color: #202124;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+    font-family: "Lexend Deca" , sans-serif;
+}
+
+.edit-update-btn:hover {
+    background-color: #000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Responsive for Mobile */
+@media (max-width: 600px) {
+    .edit-modal-box {
+        width: 90%;
+    }
+}
+
+
+/* Deletion Modal */
+/* ------------------------------------------------------------- */
+
+/* --- 1. THE OVERLAY (Reusing the logic from Edit Modal) --- */
+.delete-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 2100; /* Higher z-index than Edit Modal so it's always on top */
+    display: none; /* Hidden by default */
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+/* Class to trigger opening */
+.delete-modal-overlay.open {
+    display: flex;
+    opacity: 1;
+}
+
+/* --- 2. THE DANGER CARD BOX --- */
+.delete-modal-box {
+    width: 85%; /* Responsive width for mobile */
+    max-width: 400px; /* Max width for desktop so it stays compact */
+    background-color: var(--modal-bg);
+    border-radius: 16px; /* Softer, more modern corners */
+    padding: 30px;
+    text-align: center; /* Center everything inside */
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    transform: scale(0.9); /* Start slightly smaller */
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Little bounce effect */
+    /* border: 2px solid black; */
+}
+
+.delete-modal-overlay.open .delete-modal-box {
+    transform: scale(1);    /* Scale to normal size when open */
+}
+
+/* --- 3. ICON & TEXT HIERARCHY --- */
+.delete-icon-wrapper {
+    color: var(--danger-red);
+    margin-bottom: 20px;
+}
+
+.delete-icon-wrapper svg {
+    width: 64px; /* Big icon */
+    height: 64px;
+    animation: pulseRed 2s infinite;
+}
+
+.delete-title {
+    margin: 0 0 10px 0;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-color);   /* Uses global text color (dark or light) */
+    font-family: 'Lexend Deca';
+}
+
+.delete-subtext {
+    margin: 0 0 30px 0;
+    font-size: 15px;
+    color: #888; /* Neutral gray subtext looks good on both themes */
+    line-height: 1.5;
+}
+
+/* --- 4. THE BUTTONS --- */
+.delete-footer {
+    display: flex;
+    gap: 15px; 
+    justify-content: center;
+
+}
+
+.delete-footer button {
+    padding: 12px 20px ;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.2s, transform 0.2s;
+    font-family: "Lexend Deca" , "Poppins" , sans-serif;
+    letter-spacing: 0.2px !important;
+}
+
+.btn-cancel {
+    background-color: var(--cancel-bg);
+    color: var(--cancel-text);
+}
+.btn-cancel:hover{ 
+    filter: brightness(0.9); 
+    transform: translateY(-2px);
+
+}
+
+.btn-confirm-delete {
+    background-color: var(--danger-red);
+    color: white; /* Always white text on red button */
+}
+.btn-confirm-delete:hover {
+    filter: brightness(1.1);    /* Make it slightly brighter on hover */
+    transform: translateY(-2px);
+}
+
+/* Optional Icon Animation */
+@keyframes pulseRed {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+
+@media (max-width: 400px) {
+    .note-card {
+        padding: 15px;
+    }
+
+    .note-title {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        word-break: break-all !important;
+    }
+
+    .note-text {
+        font-size: 15px;
+        line-height: 1.3;
+        color: #444;
+        word-break: break-all !important;
+    }
+
+    .note-actions {
+        gap: 8px;
+        margin-top: 12px;
+        padding-top: 6px;
+    }
+    
+    .note-btn {
+        /* border: 1px solid black; */
+        padding: 5px;
+        border-radius: 50%;
+        color: #555;
+    }
+
+    .stickyNote-footer {
+        margin-top: 8px;
+        font-size: 11px;        
+    }
+
+    .delete-modal-box {
+        padding: 28px;
+    }
+
+    .delete-icon-wrapper {
+        margin-bottom: 20px;
+    }
+
+    .delete-icon-wrapper svg {
+        width: 60px;
+        height: 60px;
+        animation: pulseRed 2s infinite;
+    }
+
+    .delete-subtext {
+        font-size: 14px;
+    }
+
+    /* --- 4. THE BUTTONS --- */
+    .delete-footer {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+
+    }
+
+    .delete-footer button {
+        padding: 12px 12px;
+        font-size: 15px;
+        transition: filter 0.2s, transform 0.2s;
+    }
+       
+}
+
+
+
+/* --- LOGOUT MODAL OVERLAY --- */
+.logout-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px); /* Modern Glass Effect */
+    z-index: 3000; /* Highest Priority */
+    display: none; /* Hidden by default */
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.logout-modal-overlay.open {
+    display: flex;
+    opacity: 1;
+}
+
+/* --- THE CARD BOX --- */
+.logout-modal-box {
+    width: 90%;
+    max-width: 400px;
+    background-color: var(--modal-bg); /* Adapts to Theme */
+    border-radius: 20px;
+    padding: 35px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    transform: scale(0.9);
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.logout-modal-overlay.open .logout-modal-box {
+    transform: scale(1);
+}
+
+/* --- ICON & TYPOGRAPHY --- */
+.logout-icon-wrapper {
+    color: var(--danger-red); /* Uses your Red variable */
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+
+.logout-icon-wrapper svg{
+    animation: breathe  2s infinite;
+}
+
+@keyframes breathe {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); } /* Grow slightly */
+  100% { transform: scale(1); }
+}
+
+.logout-title {
+    margin: 0 0 10px 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-color);
+    font-family: 'Poppins', sans-serif;
+}
+
+.logout-subtext {
+    margin: 0 0 30px 0;
+    font-size: 15px;
+    color: #888;
+    line-height: 1.5;
+    font-family: 'Lexend Deca', sans-serif;
+}
+
+/* --- BUTTONS --- */
+.logout-footer {
+    display: flex;
+    gap: 15px;
+}
+
+.logout-footer button {
+    flex: 1;
+    padding: 15px 15px !important;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Lexend Deca', sans-serif;
+    transition: filter 0.2s, transform 0.2s;
+}
+
+/* Cancel Button */
+.btn-cancel {
+    background-color: var(--cancel-bg);
+    color: var(--cancel-text);
+}
+.btn-cancel:hover { filter: brightness(0.95); }
+
+/* Logout Button */
+.btn-confirm-logout {
+    background-color: var(--danger-red);
+    color: white;
+}
+.btn-confirm-logout:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 77, 77, 0.3);
+}

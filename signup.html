@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <script src="guestGuard.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&family=Roboto&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="signup.css">
+    <title>SignUp</title>
+</head>
+
+<body>
+
+      <div class="loginContainer">
+
+        <h1>SIGNUP</h1>
+        
+        <div class="loginForm">
+
+            <input id="name" type="text" placeholder="Enter your Full Name" />
+            <input id="age" type="number" placeholder="Enter your Age" />
+            <input type="text" id="email" placeholder="Enter your email" />
+            <input type="password" id="password" placeholder="Enter your Password" />
+
+            <p>Already Account? <a href="./index.html">Login</a></p>
+            <button onclick="signupHandler()" id="signup-button">Signup</button>
+
+            <div id="loader" class="loader-overlay" style="display:none;">
+                <div class="spinner"></div>
+            </div>
+            
+        </div>
+
+    </div>
+
+
+
+
+    <script src="signup.js" type="module"></script>
+</body>
+
+</html>

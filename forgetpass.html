@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="guestGuard.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&family=Roboto&family=Righteous&family=Lexend+Deca:wght@100..900&display=swap" rel="stylesheet">
+    <title>Forgot Password</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* background-image: url("./bg img1.png"); */
+        	background-image: url("./stickyNotes.png");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: fixed;
+            font-family: "Lexend Deca", "Poppins";
+        }
+
+        .forgotContainer {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            width: 400px;
+            box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+            border-radius: 5px;
+            padding: 32px 24px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: bold;
+            color: #060606;
+            font-family: "Righteous";
+            letter-spacing: 1px;
+        }
+
+        .form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .form input {
+            width: 88%;
+            padding: 14px 16px;
+            border-radius: 5px;
+            background: #eaeff5;
+            border: 1px solid #F0F1F1;
+            font-size: 16px;
+            font-family: "Lexend Deca", "Poppins";
+            transition: 0.3s ease;
+            color: black;
+        }
+
+        .form input::placeholder {
+            color: lightblue;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .form input:focus {
+            border: 1px solid black;
+            background: #fff;
+            outline: none;
+            box-shadow: 0px 0px 8px rgba(181, 216, 203, 0.7);
+        }
+
+        .form button {
+            width: 75%;
+            /* padding: 8px 8px; */
+            padding: 10px;
+            border-radius: 6px;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            background: linear-gradient(135deg, white, #B4CEE6);
+            font-family: "Righteous";
+            letter-spacing: 1px;
+            border: 1px solid #B4CEE6;
+            transition: 0.3s ease;
+        }
+
+        .form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+            color: #40454D;
+        }
+
+        a {
+            text-decoration: none;
+            margin-top: 10px;
+            color: #31353C;
+            font-weight: bold;
+            font-size: 14px;
+            font-family: "Lexend Deca", "Poppins";
+        }
+
+        a:hover {
+            color: black;
+        }
+
+        .loginForm a:hover {
+	        color: black;
+        }	
+
+        .loader-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            backdrop-filter: blur(3px);
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid white;
+            border-top: 5px solid lightblue;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="forgotContainer">
+        <h1>FORGET PASSWORD</h1>
+
+        <div class="form">
+            <input type="text" placeholder="Enter your Email" id="email" />
+            <button onclick="forgotPasswordHandler()">Forget Password</button>
+        </div>
+
+        <a href="./index.html"> &larr; Back to Login</a>
+
+        <div id="loader" class="loader-overlay" style="display:none;">
+            <div class="spinner"></div>
+        </div>
+
+    </div>
+
+
+
+    <script src="forgetpass.js" type="module"></script>
+</body>
+
+</html>
